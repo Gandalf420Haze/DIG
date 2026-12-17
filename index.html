@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#c0c0c0" />
+    <title>DEAD INTERNET RADIO</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <main class="desktop">
+      <header class="banner">
+        <div class="status-light" aria-hidden="true"></div>
+        <div>
+          <p class="eyebrow">+++ SIGNAL FOUND +++</p>
+          <h1>DEAD INTERNET</h1>
+        </div>
+        <div class="clock" aria-label="Aktuelle Uhrzeit">
+          <span>LOCAL TIME</span>
+          <strong id="clock">00:00:00</strong>
+        </div>
+      </header>
+
+      <nav class="ticker" aria-label="Status">
+        <marquee scrollamount="4">NO ALGORITHM&nbsp;&nbsp;///&nbsp;&nbsp;NO RECOMMENDATIONS&nbsp;&nbsp;///&nbsp;&nbsp;JUST HUMAN SELECTED NOISE&nbsp;&nbsp;///&nbsp;&nbsp;TRANSMITTING FROM AN UNDISCLOSED LOCATION&nbsp;&nbsp;///&nbsp;&nbsp;</marquee>
+      </nav>
+
+      <section class="layout">
+        <aside class="window channels">
+          <div class="window-title">
+            <span>CHANNEL SELECT</span>
+            <span class="window-buttons" aria-hidden="true">_ □ ×</span>
+          </div>
+          <div class="window-body">
+            <button class="channel active" type="button" aria-current="true">
+              <span class="channel-number">01</span>
+              <span>
+                <strong>WW3</strong>
+                <small>WORLDWIDE STATIC</small>
+              </span>
+              <i class="tune-light"></i>
+            </button>
+            <div class="offline-channel">
+              <span class="channel-number">02</span>
+              <span>UNKNOWN</span>
+              <small>NO SIGNAL</small>
+            </div>
+            <div class="offline-channel">
+              <span class="channel-number">03</span>
+              <span>UNKNOWN</span>
+              <small>NO SIGNAL</small>
+            </div>
+
+            <div class="dial-box" aria-hidden="true">
+              <div class="dial">
+                <span></span>
+              </div>
+              <div class="dial-labels"><span>88</span><span>104</span><span>108</span></div>
+              <p>FM / LOCAL</p>
+            </div>
+          </div>
+        </aside>
+
+        <section class="window player-window">
+          <div class="window-title">
+            <span>WW3.EXE — LOCAL BROADCAST</span>
+            <span class="window-buttons" aria-hidden="true">_ □ ×</span>
+          </div>
+          <div class="window-body player-body">
+            <div class="broadcast-header">
+              <span class="live-label"><i></i> ON AIR</span>
+              <span id="fileCount">00 FILES LOADED</span>
+            </div>
+
+            <div class="display">
+              <div class="waveform" id="waveform" aria-hidden="true"></div>
+              <p id="trackMeta">WAITING FOR INPUT...</p>
+              <h2 id="trackTitle">NO TRACK SELECTED</h2>
+              <div class="time-row">
+                <span id="currentTime">00:00</span>
+                <div class="progress-track">
+                  <div id="progress" class="progress-fill"></div>
+                </div>
+                <span id="duration">00:00</span>
+              </div>
+            </div>
+
+            <div class="controls" aria-label="Player-Steuerung">
+              <button id="prevButton" class="control" type="button" title="Vorheriger Track">|◀</button>
+              <button id="playButton" class="control play" type="button" title="Abspielen">▶ PLAY</button>
+              <button id="nextButton" class="control" type="button" title="Nächster Track">▶|</button>
+              <button id="shuffleButton" class="control shuffle active" type="button" title="Shuffle" aria-pressed="true">⇄ SHUFFLE: ON</button>
+            </div>
+
+            <div class="volume-row">
+              <label for="volume">VOLUME</label>
+              <input id="volume" type="range" min="0" max="1" step="0.01" value="0.7" />
+              <output id="volumeValue">70%</output>
+            </div>
+
+            <div class="source-panel">
+              <span class="folder-icon" aria-hidden="true">▰</span>
+              <div>
+                <strong>MUSIK AUS DEINEM ARCHIV</strong>
+                <p>Online: veröffentlichte Playlist. Lokal: einen Ordner zum Testen wählen.</p>
+              </div>
+              <label class="retro-button" for="folderInput">ORDNER ÖFFNEN</label>
+              <input id="folderInput" type="file" accept="audio/*" webkitdirectory directory multiple hidden />
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="window playlist-window">
+        <div class="window-title">
+          <span>TRANSMISSION LOG</span>
+          <span class="window-buttons" aria-hidden="true">_ □ ×</span>
+        </div>
+        <div class="window-body">
+          <div class="playlist-head">
+            <span>TRACK</span>
+            <span>FILE TYPE</span>
+          </div>
+          <div id="playlist" class="playlist">
+            <div class="empty-state">
+              <span class="blink">■</span>
+              NO AUDIO FOUND<br />
+              <small>DRAG MUSIC FILES HERE OR OPEN A FOLDER</small>
+            </div>
+          </div>
+          <div id="dropHint" class="drop-hint">DROP AUDIO FILES TO TUNE IN</div>
+        </div>
+      </section>
+
+      <footer>
+        <span>DEAD INTERNET RADIO © 1997–FOREVER</span>
+        <span>BEST VIEWED AT 1024 × 768</span>
+        <span class="connection"><i></i> LOCAL SIGNAL</span>
+      </footer>
+    </main>
+
+    <audio id="audio"></audio>
+    <script src="app.js"></script>
+  </body>
+</html>
