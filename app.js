@@ -134,7 +134,7 @@ async function loadPublishedPlaylist() {
   if (!["http:", "https:"].includes(window.location.protocol)) return;
 
   try {
-    const response = await fetch("playlist.json", { cache: "no-store" });
+    const response = await fetch(`playlist.json?v=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (!Array.isArray(data.tracks)) throw new Error("playlist.json: 'tracks' must be an array");
