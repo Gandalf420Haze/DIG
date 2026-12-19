@@ -10,6 +10,12 @@ const pageLinks = document.querySelectorAll("[data-page]");
 const pages = document.querySelectorAll("[data-page-content]");
 const grimNoirProfileButton = document.querySelector("#grimNoirProfileButton");
 const grimNoirTracks = document.querySelector("#grimNoirTracks");
+const beatWheel = document.querySelector("#beatWheel");
+const spinButton = document.querySelector("#spinButton");
+const spinTimer = document.querySelector("#spinTimer");
+const beatResult = document.querySelector("#beatResult");
+const buyBeatButton = document.querySelector("#buyBeatButton");
+const previewResultButton = document.querySelector("#previewResultButton");
 
 let tracks = [];
 let history = [];
@@ -17,6 +23,29 @@ let currentIndex = -1;
 let shuffle = true;
 let objectUrl = null;
 let dragCounter = 0;
+let shopData = null;
+let spinResult = null;
+let wheelRotation = 0;
+let countdownTimer = null;
+
+const DAILY_SPIN_STORAGE_KEY = "dig-daily-beat-spin-v1";
+const DAY_IN_MS = 24 * 60 * 60 * 1000;
+const rarityWeights = {
+  common: 60,
+  rare: 30,
+  evil: 10,
+};
+const discountWeights = [
+  { value: 0, weight: 40 },
+  { value: 10, weight: 30 },
+  { value: 20, weight: 18 },
+  { value: 30, weight: 9 },
+  { value: 50, weight: 3 },
+];
+const wheelRarities = [
+  "common", "rare", "common", "common", "evil",
+  "common", "rare", "common", "rare", "evil",
+];
 
 function createWaveform() {
   const waveform = document.querySelector("#waveform");
@@ -33,6 +62,22 @@ function formatTime(seconds) {
   const minutes = Math.floor(seconds / 60);
   const remaining = Math.floor(seconds % 60);
   return `${String(minutes).padStart(2, "0")}:${String(remaining).padStart(2, "0")}`;
+}
+
+function weightedRandom(items, randomValue, weightFor) {
+  const totalWeight = items.reduce((sum, item) => sum + weightFor(item), 0);
+  let cursor = randomValue * totalWeight;
+  for (const item of items) {
+    cursor -= weightFor(item);
+    if (cursor <= 0) return item;
+  }
+  return items[items.length - 1];
+}
+
+function randomUnit() {
+  const value = new Uint32Array(1);
+  crypto.getRandomValues(value);
+  return value[0] / 4294967296;
 }
 
 function getFileType(track) {
@@ -132,6 +177,191 @@ async function loadPublishedPlaylist() {
   }
 }
 
+    async function loadShop() {
+      if (!["http:", "https:"].includes(window.location.protocol)) {
+        spinButton.disabled = true;
+        spinTimer.textContent = "Open the published site to use the daily spin.";
+        return;
+      }
+
+      try {
+        const response = await fetch(`shop.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        shopData = await response.json();
+        if (!Array.isArray(shopData.beats) || !shopData.beats.length) {
+          throw new Error("shop.json: 'beats' must contain at least one beat");
+        }
+
+        const savedResult = localStorage.getItem(DAILY_SPIN_STORAGE_KEY);
+        if (savedResult) {
+          const parsed = JSON.parse(savedResult);
+          if (
+            parsed &&
+            typeof parsed.at === "number" &&
+            Date.now() - parsed.at < DAY_IN_MS &&
+            shopData.beats.some((beat) => beat.id === parsed.beatId)
+          ) {
+            spinResult = parsed;
+            renderSpinResult();
+            lockDailySpin();
+          }
+        }
+        spinButton.disabled = Boolean(spinResult);
+      } catch (error) {
+        console.error("Beat shop could not be loaded:", error);
+        spinButton.disabled = true;
+        spinTimer.textContent = "Wheel signal unavailable.";
+      }
+    }
+
+    function selectSpinBeat() {
+      const rarity = weightedRandom(
+        Object.keys(rarityWeights),
+        randomUnit(),
+        (item) => rarityWeights[item]
+      );
+      const matchingBeats = shopData.beats.filter((beat) => beat.rarity === rarity);
+      const availableBeats = matchingBeats.length ? matchingBeats : shopData.beats;
+      return availableBeats[Math.floor(randomUnit() * availableBeats.length)];
+    }
+
+    function selectDiscount() {
+      return weightedRandom(discountWeights, randomUnit(), (item) => item.weight).value;
+    }
+
+    function wheelAngleFor(rarity) {
+      const matchingIndexes = wheelRarities
+        .map((item, index) => ({ item, index }))
+        .filter((entry) => entry.item === rarity)
+        .map((entry) => entry.index);
+      const targetIndex = matchingIndexes[Math.floor(randomUnit() * matchingIndexes.length)];
+      const segmentCenter = targetIndex * 36 + 18;
+      return 360 - segmentCenter;
+    }
+
+    async function spinDailyBeat() {
+      if (!shopData || spinResult || spinButton.disabled) return;
+
+      spinButton.disabled = true;
+      spinTimer.textContent = "Reading the signal...";
+      const beat = selectSpinBeat();
+      const discount = selectDiscount();
+      const finalPrice = Math.max(10, Math.round(beat.price * (1 - discount / 100) * 100) / 100);
+      const result = {
+        at: Date.now(),
+        beatId: beat.id,
+        discount,
+        finalPrice,
+      };
+
+      const targetAngle = wheelAngleFor(beat.rarity);
+      const currentAngle = wheelRotation % 360;
+      wheelRotation += 360 * 6 + ((targetAngle - currentAngle + 360) % 360);
+      beatWheel.style.transform = `rotate(${wheelRotation}deg)`;
+      await new Promise((resolve) => window.setTimeout(resolve, 3900));
+      spinResult = result;
+      localStorage.setItem(DAILY_SPIN_STORAGE_KEY, JSON.stringify(result));
+      renderSpinResult();
+      lockDailySpin();
+    }
+
+    function getCheckoutUrl(beat) {
+      if (!beat.paymentLink) return "";
+      try {
+        const url = new URL(beat.paymentLink);
+        const promoCode = shopData.promoCodes?.[String(spinResult.discount)];
+        if (spinResult.discount && !promoCode) return "";
+        if (promoCode) url.searchParams.set("prefilled_promo_code", promoCode);
+        return url.toString();
+      } catch (error) {
+        console.error("Invalid Stripe payment link:", error);
+        return "";
+      }
+    }
+
+    function renderSpinResult() {
+      if (!spinResult || !shopData) return;
+      const beat = shopData.beats.find((item) => item.id === spinResult.beatId);
+      if (!beat) return;
+
+      const rarity = document.querySelector("#resultRarity");
+      rarity.textContent = beat.rarity.toUpperCase();
+      rarity.className = `rarity-badge ${beat.rarity === "common" ? "" : beat.rarity}`;
+      document.querySelector("#resultTitle").textContent = beat.title;
+      document.querySelector("#resultProducer").textContent = `produced by ${beat.producer}`;
+      document.querySelector("#resultPrice").textContent = formatMoney(beat.price);
+      document.querySelector("#resultFinalPrice").textContent = formatMoney(spinResult.finalPrice);
+      document.querySelector("#resultDiscount").textContent =
+        spinResult.discount ? `${spinResult.discount}% off` : "No discount";
+      beatResult.hidden = false;
+
+      const checkoutUrl = getCheckoutUrl(beat);
+      if (checkoutUrl) {
+        buyBeatButton.href = checkoutUrl;
+        buyBeatButton.removeAttribute("aria-disabled");
+        buyBeatButton.textContent = `Get license — ${formatMoney(spinResult.finalPrice)}`;
+        document.querySelector("#checkoutNote").textContent =
+          "Secure Stripe checkout. Your license covers 100,000 monetized streams.";
+      } else {
+        buyBeatButton.href = "#";
+        buyBeatButton.setAttribute("aria-disabled", "true");
+        buyBeatButton.textContent = "Checkout setup pending";
+        document.querySelector("#checkoutNote").textContent =
+          "The displayed beat and discount are saved. Stripe checkout is not connected yet.";
+      }
+    }
+
+    function formatMoney(value) {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: shopData?.currency || "USD",
+        maximumFractionDigits: Number.isInteger(value) ? 0 : 2,
+      }).format(value);
+    }
+
+    function lockDailySpin() {
+      window.clearInterval(countdownTimer);
+      const updateCountdown = () => {
+        const remaining = Math.max(0, (spinResult.at + DAY_IN_MS) - Date.now());
+        if (!remaining) {
+          spinResult = null;
+          spinButton.disabled = false;
+          spinTimer.textContent = "Your next free spin is ready.";
+          window.clearInterval(countdownTimer);
+          localStorage.removeItem(DAILY_SPIN_STORAGE_KEY);
+          return;
+        }
+        const hours = Math.floor(remaining / 3600000);
+        const minutes = Math.floor((remaining % 3600000) / 60000);
+        const seconds = Math.floor((remaining % 60000) / 1000);
+        spinButton.disabled = true;
+        spinButton.textContent = "SPIN USED TODAY";
+        spinTimer.textContent = `Next spin in ${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+      };
+      updateCountdown();
+      countdownTimer = window.setInterval(updateCountdown, 1000);
+    }
+
+    spinButton.addEventListener("click", spinDailyBeat);
+    previewResultButton.addEventListener("click", () => {
+      if (!spinResult || !shopData) return;
+      const beat = shopData.beats.find((item) => item.id === spinResult.beatId);
+      if (!beat) return;
+      const playlistIndex = tracks.findIndex(
+        (track) => track.name === beat.preview.split("/").pop()
+      );
+      showPage("hub");
+      if (playlistIndex >= 0) playTrack(playlistIndex);
+      else {
+        audio.src = encodeURI(beat.preview);
+        document.querySelector("#trackTitle").textContent = beat.title;
+        document.querySelector("#trackMeta").textContent = "WW3 / DAILY DROP PREVIEW";
+        audio.play().catch(() => setPlaying(false));
+      }
+    });
+    buyBeatButton.addEventListener("click", (event) => {
+      if (buyBeatButton.getAttribute("aria-disabled") === "true") event.preventDefault();
+    });
 function selectTrack(index) {
   playTrack(index).then(() => audio.pause());
 }
@@ -246,4 +476,5 @@ updateClock();
 window.setInterval(updateClock, 1000);
 audio.volume = Number(volume.value);
 loadPublishedPlaylist();
+loadShop();
 showPage(window.location.hash.slice(1) || "hub", false);

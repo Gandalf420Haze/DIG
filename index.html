@@ -125,15 +125,49 @@
         <div class="page-skeleton" aria-hidden="true">
           <img class="skeleton" src="assets/skeleton-beats.png" alt="" />
         </div>
-        <p class="page-kicker">DIG CATALOG / 001</p>
-        <h2>BEATS</h2>
-        <p class="page-intro">Original productions, remixes and unfinished transmissions from the collective.</p>
-        <div class="link-grid">
-          <span>NEW BEATS</span>
-          <span>REMIXES</span>
-          <span>ARCHIVE SOON</span>
+        <p class="page-kicker">Daily beat signal / 001</p>
+        <h2>Beats</h2>
+        <p class="page-intro">One free spin every 24 hours. Reveal a beat and a promotional discount.</p>
+
+        <div class="beat-game">
+          <div class="wheel-stage">
+            <div class="wheel-pointer" aria-hidden="true">▼</div>
+            <div class="beat-wheel" id="beatWheel" aria-label="Daily beat wheel">
+              <div class="wheel-center">DIG</div>
+            </div>
+            <div class="rarity-legend" aria-label="Rarities">
+              <span class="common">Common</span>
+              <span class="rare">Rare</span>
+              <span class="evil">Evil</span>
+            </div>
+            <button class="spin-button" id="spinButton" type="button">SPIN FREE</button>
+            <p class="spin-timer" id="spinTimer">One spin available every 24 hours.</p>
+          </div>
+
+          <article class="beat-result" id="beatResult" hidden>
+            <p class="result-label">Your daily signal</p>
+            <span class="rarity-badge" id="resultRarity">COMMON</span>
+            <h3 id="resultTitle">Beat title</h3>
+            <p id="resultProducer">produced by</p>
+            <div class="license-card">
+              <span>License</span>
+              <strong>100,000 streams</strong>
+              <small>Non-exclusive beat license. No resale of the beat itself.</small>
+            </div>
+            <div class="price-row">
+              <span>List price <s id="resultPrice">$20</s></span>
+              <strong id="resultFinalPrice">$15</strong>
+              <span class="discount" id="resultDiscount">25% off</span>
+            </div>
+            <div class="result-actions">
+              <button class="retro-button" id="previewResultButton" type="button">Preview on WW3</button>
+              <a class="buy-button" id="buyBeatButton" href="#" role="button" aria-disabled="true">Checkout setup pending</a>
+            </div>
+            <p class="checkout-note" id="checkoutNote">Secure Stripe checkout will appear here once the shop links are connected.</p>
+          </article>
         </div>
-        <p class="page-note">The audio signal is live on WW3. New releases land here next.</p>
+
+        <p class="page-note">The spin is free. Buying is optional. License: 100,000 monetized streams, publishing split and usage terms follow the license shown at checkout.</p>
       </section>
 
       <section class="site-page content-page" id="artists" data-page-content="artists" hidden>

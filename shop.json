@@ -1,0 +1,74 @@
+{
+  "currency": "USD",
+  "promoCodes": {
+    "10": "",
+    "20": "",
+    "30": "",
+    "50": ""
+  },
+  "beats": [
+    {
+      "id": "triple-nuclear-grim-noir",
+      "title": "Triple Nuclear - grim noir",
+      "producer": "grim noir",
+      "rarity": "common",
+      "price": 20,
+      "preview": "music/Songs/Triple Nuclear - grim noir.mp3",
+      "paymentLink": ""
+    },
+    {
+      "id": "kroka-koka-ich-bin-ich",
+      "title": "Kroka Koka - ich bin ich",
+      "producer": "Dead Internet",
+      "rarity": "common",
+      "price": 15,
+      "preview": "music/Songs/Kroka Koka - ich bin ich (dead internet remix).mp3",
+      "paymentLink": ""
+    },
+    {
+      "id": "juice-wrld-on-my-line",
+      "title": "Juice WRLD - ON MY LINE",
+      "producer": "Dead Internet",
+      "rarity": "rare",
+      "price": 35,
+      "preview": "music/Songs/Juice WRLD - ON MY LINE (dead internet remix).mp3",
+      "paymentLink": ""
+    },
+    {
+      "id": "dig-allstar-mixtape",
+      "title": "DIG ALLSTAR MIXTAPE",
+      "producer": "Dead Internet",
+      "rarity": "evil",
+      "price": 50,
+      "preview": "music/Songs/DIG ALLSTAR MIXTAPE - DEAD INTERNET.mp3",
+      "paymentLink": ""
+    },
+    {
+      "id": "young-kira-grind",
+      "title": "Young Kira - Grind",
+      "producer": "Dead Internet",
+      "rarity": "rare",
+      "price": 30,
+      "preview": "music/Songs/Young Kira - Grind (dead internet remix).mp3",
+      "paymentLink": ""
+    },
+    {
+      "id": "war-nie-weg",
+      "title": "Ufo361, Blumengarten & Souly - war nie weg",
+      "producer": "Dead Internet",
+      "rarity": "common",
+      "price": 20,
+      "preview": "music/Songs/Ufo361, Blumengarten & Souly - war nie weg (dead internet remix).mp3",
+      "paymentLink": ""
+    },
+    {
+      "id": "latenightboyz",
+      "title": "Young Kira - Latenightboyz",
+      "producer": "Dead Internet",
+      "rarity": "evil",
+      "price": 10,
+      "preview": "music/Songs/Young Kira - Latenightboyz (dead internet remix).mp3",
+      "paymentLink": ""
+    }
+  ]
+}

@@ -183,6 +183,170 @@ button, label { -webkit-tap-highlight-color: transparent; }
 }
 .page-note { margin-top: 34px; font-size: 14px; }
 
+.beat-game {
+  display: grid;
+  gap: 28px;
+  margin-top: 30px;
+}
+.wheel-stage {
+  display: grid;
+  justify-items: center;
+  position: relative;
+}
+.wheel-pointer {
+  position: relative;
+  z-index: 3;
+  height: 24px;
+  color: #000;
+  font-size: 22px;
+  line-height: 1;
+}
+.beat-wheel {
+  position: relative;
+  width: min(330px, 82vw);
+  aspect-ratio: 1;
+  border: 5px solid #000;
+  border-radius: 50%;
+  background: conic-gradient(
+    from -18deg,
+    #12b76a 0deg 36deg,
+    #0b3dff 36deg 72deg,
+    #12b76a 72deg 108deg,
+    #12b76a 108deg 144deg,
+    #d92d20 144deg 180deg,
+    #12b76a 180deg 216deg,
+    #0b3dff 216deg 252deg,
+    #12b76a 252deg 288deg,
+    #12b76a 288deg 324deg,
+    #0b3dff 324deg 360deg
+  );
+  box-shadow: 7px 7px 0 #000;
+  transition: transform 3.8s cubic-bezier(.12,.72,.12,1);
+}
+.beat-wheel::after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 2px dashed rgba(255,255,255,.75);
+  border-radius: 50%;
+}
+.wheel-center {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  z-index: 2;
+  inset: 50% auto auto 50%;
+  width: 76px;
+  aspect-ratio: 1;
+  border: 4px solid #000;
+  border-radius: 50%;
+  color: #000;
+  background: #fff;
+  font: 27px "Permanent Marker", cursive;
+  transform: translate(-50%, -50%);
+}
+.rarity-legend {
+  display: flex;
+  gap: 8px;
+  margin-top: 17px;
+  font-size: 12px;
+}
+.rarity-legend span {
+  padding: 4px 7px;
+  border: 1px solid #000;
+  color: #fff;
+}
+.rarity-legend .common { background: #087443; }
+.rarity-legend .rare { background: #0b3dff; }
+.rarity-legend .evil { background: #b42318; }
+.spin-button {
+  min-width: 210px;
+  margin-top: 17px;
+  padding: 10px 18px;
+  border: 2px solid #000;
+  color: #fff;
+  background: #000;
+  box-shadow: 4px 4px 0 var(--acid);
+  font: 18px "Special Elite", "Courier New", monospace;
+  cursor: pointer;
+}
+.spin-button:hover:not(:disabled) {
+  color: #000;
+  background: var(--acid);
+}
+.spin-button:disabled {
+  color: #777;
+  background: #ddd;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.spin-timer { margin: 12px 0 0; font-size: 12px; }
+.beat-result {
+  padding: 18px;
+  border: 2px solid #000;
+  background: #fff;
+  box-shadow: 6px 6px 0 var(--acid);
+}
+.result-label { margin: 0 0 8px; font-size: 12px; }
+.rarity-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  color: #fff;
+  background: #087443;
+  font-size: 12px;
+}
+.rarity-badge.rare { background: #0b3dff; }
+.rarity-badge.evil { background: #b42318; }
+.beat-result h3 {
+  margin: 16px 0 2px;
+  font: 28px "Special Elite", "Courier New", monospace;
+  line-height: 1.08;
+}
+.beat-result > p + h3 + p { margin-top: 4px; font-size: 13px; }
+.license-card {
+  display: grid;
+  gap: 3px;
+  margin-top: 18px;
+  padding: 12px;
+  border: 1px dashed #777;
+}
+.license-card span { font-size: 11px; text-transform: uppercase; }
+.license-card strong { font-size: 19px; }
+.license-card small { font-size: 11px; line-height: 1.35; }
+.price-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  margin: 18px 0;
+}
+.price-row > strong { color: var(--acid); font-size: 31px; }
+.price-row > span:first-child { font-size: 12px; }
+.discount { padding: 4px 6px; color: #fff; background: #000; font-size: 11px; }
+.result-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 8px;
+}
+.result-actions .retro-button,
+.buy-button {
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  border: 2px solid #000;
+  color: #000;
+  background: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+.buy-button { color: #fff; background: var(--acid); }
+.buy-button[aria-disabled="true"] {
+  color: #666;
+  background: #ddd;
+  cursor: not-allowed;
+}
+.checkout-note { margin: 10px 0 0; font-size: 11px; line-height: 1.35; }
+
 .artist-profile-card {
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr) auto 58px;
@@ -921,6 +1085,8 @@ footer {
       .artist-name { font-size: 20px; }
       .artist-role { display: none; }
       .artist-action { display: none; }
+      .beat-wheel { width: min(300px, 72vw); }
+      .result-actions { grid-template-columns: 1fr; }
     }
   }
 }
