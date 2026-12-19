@@ -25,7 +25,6 @@ let objectUrl = null;
 let dragCounter = 0;
 let shopData = null;
 let spinResult = null;
-let wheelRotation = 0;
 let countdownTimer = null;
 
 const DAILY_SPIN_STORAGE_KEY = "dig-daily-beat-spin-v1";
@@ -229,14 +228,27 @@ async function loadPublishedPlaylist() {
       return weightedRandom(discountWeights, randomUnit(), (item) => item.weight).value;
     }
 
-    function wheelAngleFor(rarity) {
-      const matchingIndexes = wheelRarities
-        .map((item, index) => ({ item, index }))
-        .filter((entry) => entry.item === rarity)
-        .map((entry) => entry.index);
-      const targetIndex = matchingIndexes[Math.floor(randomUnit() * matchingIndexes.length)];
-      const segmentCenter = targetIndex * 36 + 18;
-      return 360 - segmentCenter;
+    function prepareCaseReel() {
+      const originalCards = Array.from(beatWheel.querySelectorAll(".case-card")).slice(0, wheelRarities.length);
+      if (!originalCards.length) return;
+      while (beatWheel.children.length < originalCards.length * 5) {
+        originalCards.forEach((card) => beatWheel.appendChild(card.cloneNode(true)));
+      }
+    }
+
+    function caseTargetOffset(rarity) {
+      prepareCaseReel();
+      const cards = Array.from(beatWheel.children);
+      const eligible = cards
+        .map((card, index) => ({ card, index }))
+        .filter(({ card, index }) =>
+          card.classList.contains(rarity) &&
+          index >= wheelRarities.length * 3
+        );
+      const target = eligible[Math.floor(randomUnit() * eligible.length)];
+      const gap = Number.parseFloat(getComputedStyle(beatWheel).columnGap) || 8;
+      const width = target.card.getBoundingClientRect().width;
+      return target.index * (width + gap) + width / 2;
     }
 
     async function spinDailyBeat() {
@@ -254,11 +266,12 @@ async function loadPublishedPlaylist() {
         finalPrice,
       };
 
-      const targetAngle = wheelAngleFor(beat.rarity);
-      const currentAngle = wheelRotation % 360;
-      wheelRotation += 360 * 6 + ((targetAngle - currentAngle + 360) % 360);
-      beatWheel.style.transform = `rotate(${wheelRotation}deg)`;
-      await new Promise((resolve) => window.setTimeout(resolve, 3900));
+      beatWheel.style.transition = "none";
+      beatWheel.style.transform = "translateX(-112px)";
+      beatWheel.offsetWidth;
+      beatWheel.style.transition = "";
+      beatWheel.style.transform = `translateX(-${caseTargetOffset(beat.rarity)}px)`;
+      await new Promise((resolve) => window.setTimeout(resolve, 4200));
       spinResult = result;
       localStorage.setItem(DAILY_SPIN_STORAGE_KEY, JSON.stringify(result));
       renderSpinResult();
@@ -326,6 +339,7 @@ async function loadPublishedPlaylist() {
         if (!remaining) {
           spinResult = null;
           spinButton.disabled = false;
+          spinButton.textContent = "OPEN CASE";
           spinTimer.textContent = "Your next free spin is ready.";
           window.clearInterval(countdownTimer);
           localStorage.removeItem(DAILY_SPIN_STORAGE_KEY);
