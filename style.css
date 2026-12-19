@@ -656,8 +656,14 @@ footer .connection i { background: var(--acid); box-shadow: none; }
   align-self: end;
 }
 .skeleton {
-  height: 470px;
-  transform: rotate(-4deg) scaleX(.94);
+  display: block;
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  object-position: 50% 43%;
+  transform: rotate(-3deg) scaleX(.96);
+  mix-blend-mode: multiply;
+  filter: grayscale(1) invert(1) contrast(3) brightness(1.12) drop-shadow(-5px 3px 0 rgba(11,61,255,.9));
 }
 .hero-copy {
   right: -70px;
@@ -703,8 +709,9 @@ footer {
   }
   .skeleton-hero { height: 390px; }
   .skeleton {
-    height: 390px;
-    margin-left: -70px;
+    width: 290px;
+    height: 410px;
+    margin-left: -85px;
   }
   .hero-copy { display: none; }
   .player-window { margin-top: 70px; }
