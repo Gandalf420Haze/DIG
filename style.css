@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&family=VT323&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Eater&family=Permanent+Marker&family=Special+Elite&family=VT323&display=swap");
 
 :root {
   --paper: #32382f;
@@ -472,6 +472,7 @@ body {
     linear-gradient(90deg, rgba(11,61,255,.025) 1px, transparent 1px);
   background-size: 26px 26px;
   font-family: "Special Elite", "Courier New", monospace;
+  overflow-x: hidden;
 }
 
 .desktop {
@@ -619,4 +620,99 @@ footer .connection i { background: var(--acid); box-shadow: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .banner h1, .skeleton { transform: none; }
+}
+
+/* Split-screen dead web */
+.desktop {
+  width: min(1140px, calc(100% - 30px));
+  margin-top: 28px;
+}
+.banner {
+  width: 61%;
+  margin-left: auto;
+  margin-bottom: -24px;
+  transform: rotate(.4deg);
+}
+.banner h1 {
+  font-family: "Eater", "Special Elite", fantasy;
+  font-size: clamp(60px, 8.2vw, 104px);
+  line-height: .82;
+  letter-spacing: -2px;
+  text-align: left;
+  transform: scaleX(.74) skew(-4deg) rotate(-1deg);
+  transform-origin: left center;
+  width: 132%;
+  filter: contrast(1.4);
+}
+.hero-layout {
+  display: grid;
+  grid-template-columns: 38% minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+.skeleton-hero {
+  height: 470px;
+  margin: 0;
+  align-self: end;
+}
+.skeleton {
+  height: 470px;
+  transform: rotate(-4deg) scaleX(.94);
+}
+.hero-copy {
+  right: -70px;
+  bottom: 80px;
+  z-index: 3;
+  transform: rotate(-3deg);
+}
+.pointing-arrow {
+  width: 145px;
+  transform: rotate(-5deg) scaleX(-1);
+}
+.layout { min-width: 0; }
+.player-window {
+  margin-top: 68px;
+  transform: rotate(.25deg);
+}
+.playlist-window {
+  width: 61%;
+  margin: 12px 0 0 auto;
+}
+.window-title { font-family: "Special Elite", "Courier New", monospace; }
+.display h2 { font-family: "Special Elite", "Courier New", monospace; }
+footer {
+  width: 61%;
+  margin-left: auto;
+}
+
+@media (max-width: 760px) {
+  .desktop { width: calc(100% - 18px); margin-top: 16px; }
+  .banner {
+    width: 100%;
+    margin: 0 0 4px;
+  }
+  .banner h1 {
+    width: 120%;
+    font-size: clamp(44px, 16vw, 72px);
+    transform: scaleX(.78) skew(-3deg);
+    text-align: left;
+  }
+  .hero-layout {
+    grid-template-columns: 30% minmax(0, 1fr);
+    gap: 8px;
+  }
+  .skeleton-hero { height: 390px; }
+  .skeleton {
+    height: 390px;
+    margin-left: -70px;
+  }
+  .hero-copy { display: none; }
+  .player-window { margin-top: 70px; }
+  .player-body { padding: 7px; }
+  .broadcast-header { font-size: 10px; }
+  .display { padding: 14px 10px 8px; min-height: 120px; }
+  .display h2 { font-size: 20px; }
+  .controls { grid-template-columns: 36px 1fr 36px; gap: 5px; }
+  .control { padding: 4px; }
+  .playlist-window, footer { width: 70%; }
 }
