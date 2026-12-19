@@ -634,8 +634,9 @@ footer .connection i { background: var(--acid); box-shadow: none; }
   transform: rotate(.4deg);
 }
 .banner h1 {
+  color: var(--acid);
   font-family: "Eater", "Special Elite", fantasy;
-  font-size: clamp(60px, 8.2vw, 104px);
+  font-size: clamp(45px, 6.3vw, 76px);
   line-height: .82;
   letter-spacing: -2px;
   text-align: left;
@@ -699,7 +700,7 @@ footer {
   }
   .banner h1 {
     width: 120%;
-    font-size: clamp(44px, 16vw, 72px);
+    font-size: clamp(36px, 13vw, 58px);
     transform: scaleX(.78) skew(-3deg);
     text-align: left;
   }
