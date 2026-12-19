@@ -163,6 +163,56 @@ button, label { -webkit-tap-highlight-color: transparent; }
   transform: rotate(-1deg);
 }
 .page-note { margin-top: 34px; font-size: 14px; }
+
+.artist-profile-card {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  width: 100%;
+  margin-top: 12px;
+  padding: 18px 14px;
+  border: 2px solid #000;
+  color: #000;
+  background: #fff;
+  box-shadow: 5px 5px 0 var(--acid);
+  cursor: pointer;
+  text-align: left;
+}
+.artist-profile-card:hover,
+.artist-profile-card[aria-expanded="true"] {
+  color: #fff;
+  background: var(--acid);
+  box-shadow: 5px 5px 0 #000;
+}
+.artist-number { font-size: 14px; }
+.artist-name { font: 38px "Permanent Marker", cursive; letter-spacing: -1px; }
+.artist-action { font-size: 13px; }
+.artist-tracks {
+  margin-top: 28px;
+  border-top: 2px solid #000;
+  padding-top: 18px;
+}
+.artist-tracks ol { margin: 12px 0 0; padding: 0; list-style: none; }
+.artist-tracks li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 4px;
+  border-bottom: 1px solid #aaa;
+}
+.artist-tracks button {
+  padding: 0;
+  border: 0;
+  color: #000;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 18px;
+  text-align: left;
+}
+.artist-tracks button:hover { color: var(--acid); }
+.artist-tracks li span { color: var(--acid); font-size: 12px; }
 .tagline { margin: 7px 0 0; color: #66ff8a; font-size: 15px; letter-spacing: 2px; }
 
 .eyebrow, .clock span { margin: 0 0 4px; font-size: 16px; letter-spacing: 2px; }
@@ -831,6 +881,11 @@ footer {
       .link-grid {
         grid-template-columns: 1fr;
       }
+      .artist-profile-card {
+        grid-template-columns: 35px 1fr;
+      }
+      .artist-name { font-size: 28px; }
+      .artist-action { display: none; }
     }
   }
 }

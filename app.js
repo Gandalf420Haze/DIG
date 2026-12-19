@@ -8,6 +8,8 @@ const volume = document.querySelector("#volume");
 const player = document.querySelector(".player-window");
 const pageLinks = document.querySelectorAll("[data-page]");
 const pages = document.querySelectorAll("[data-page-content]");
+const grimNoirProfileButton = document.querySelector("#grimNoirProfileButton");
+const grimNoirTracks = document.querySelector("#grimNoirTracks");
 
 let tracks = [];
 let history = [];
@@ -226,6 +228,21 @@ pageLinks.forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
     showPage(link.dataset.page);
+  });
+});
+
+grimNoirProfileButton.addEventListener("click", () => {
+  const expanded = grimNoirProfileButton.getAttribute("aria-expanded") === "true";
+  grimNoirProfileButton.setAttribute("aria-expanded", String(!expanded));
+  grimNoirProfileButton.querySelector(".artist-action").textContent =
+    expanded ? "VIEW TRACKS +" : "CLOSE TRACKS −";
+  grimNoirTracks.hidden = expanded;
+});
+
+grimNoirTracks.querySelectorAll("[data-track-index]").forEach((button) => {
+  button.addEventListener("click", () => {
+    showPage("hub");
+    playTrack(Number(button.dataset.trackIndex));
   });
 });
 
