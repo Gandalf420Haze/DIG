@@ -96,7 +96,7 @@ button, label { -webkit-tap-highlight-color: transparent; }
   z-index: 5;
   display: flex;
   width: 61%;
-  margin: 8px 0 14px auto;
+  margin: 0 0 14px auto;
   padding: 5px 0;
   border-top: 2px solid #000;
   border-bottom: 2px solid #000;
@@ -711,7 +711,8 @@ footer .connection i { background: var(--acid); box-shadow: none; }
 .banner {
   width: 61%;
   margin-left: auto;
-  margin-bottom: -24px;
+  min-height: 92px;
+  margin-bottom: 0;
   transform: rotate(.4deg);
 }
 .banner h1 {
@@ -777,7 +778,8 @@ footer {
   .desktop { width: calc(100% - 18px); margin-top: 16px; }
   .banner {
     width: 100%;
-    margin: 0 0 4px;
+    min-height: 72px;
+    margin: 0 0 8px;
   }
   .banner h1 {
     width: 120%;
@@ -816,7 +818,7 @@ footer {
         width: 70%;
       }
       .site-nav {
-        margin-top: 14px;
+        margin-top: 0;
         font-size: 12px;
       }
       .content-page {
