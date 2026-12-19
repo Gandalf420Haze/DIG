@@ -6,6 +6,8 @@ const prevButton = document.querySelector("#prevButton");
 const shuffleButton = document.querySelector("#shuffleButton");
 const volume = document.querySelector("#volume");
 const player = document.querySelector(".player-window");
+const pageLinks = document.querySelectorAll("[data-page]");
+const pages = document.querySelectorAll("[data-page-content]");
 
 let tracks = [];
 let history = [];
@@ -203,8 +205,35 @@ function updateClock() {
   document.querySelector("#clock").textContent = new Date().toLocaleTimeString("de-DE", { hour12: false });
 }
 
+function showPage(pageName, updateHash = true) {
+  const targetPage = Array.from(pages).find((page) => page.dataset.pageContent === pageName) || pages[0];
+  pages.forEach((page) => {
+    const active = page === targetPage;
+    page.hidden = !active;
+    page.classList.toggle("is-active", active);
+  });
+  pageLinks.forEach((link) => {
+    const active = link.dataset.page === targetPage.dataset.pageContent;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  if (updateHash && targetPage.id) window.history.replaceState(null, "", `#${targetPage.id}`);
+  document.title = `${targetPage.id.toUpperCase()} — DEAD INTERNET`;
+}
+
+pageLinks.forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    showPage(link.dataset.page);
+  });
+});
+
+window.addEventListener("hashchange", () => showPage(window.location.hash.slice(1), false));
+
 createWaveform();
 updateClock();
 window.setInterval(updateClock, 1000);
 audio.volume = Number(volume.value);
 loadPublishedPlaylist();
+showPage(window.location.hash.slice(1) || "hub", false);

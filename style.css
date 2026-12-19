@@ -90,6 +90,79 @@ button, label { -webkit-tap-highlight-color: transparent; }
     -1px 0 0 rgba(255,255,255,.4);
   transform: skew(-2deg);
 }
+
+.site-nav {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  width: 61%;
+  margin: 8px 0 14px auto;
+  padding: 5px 0;
+  border-top: 2px solid #000;
+  border-bottom: 2px solid #000;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 17px;
+}
+.site-nav a {
+  flex: 1;
+  color: #000;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.site-nav a:hover, .site-nav a:focus-visible, .site-nav a.active {
+  color: #fff;
+  background: var(--acid);
+  outline: 0;
+}
+.site-page[hidden] { display: none !important; }
+.content-page {
+  width: 61%;
+  min-height: 470px;
+  margin-left: auto;
+  padding: 55px 20px 30px;
+  border-left: 2px solid var(--acid);
+}
+.content-page .page-kicker {
+  margin: 0;
+  color: var(--acid);
+  font-size: 13px;
+}
+.content-page h2 {
+  margin: 8px 0 24px;
+  font-family: "Eater", "Special Elite", fantasy;
+  font-size: clamp(60px, 8vw, 92px);
+  line-height: 1;
+  font-weight: 400;
+  color: var(--acid);
+}
+.content-page .page-intro {
+  max-width: 590px;
+  font-size: clamp(20px, 3vw, 30px);
+  line-height: 1.25;
+}
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 42px;
+}
+.link-grid span {
+  padding: 17px 8px;
+  border: 2px solid #000;
+  box-shadow: 4px 4px 0 var(--acid);
+  text-align: center;
+}
+.artist-mark {
+  margin: 38px 0;
+  padding: 20px;
+  border: 5px double var(--acid);
+  color: var(--acid);
+  font: 38px "Permanent Marker", cursive;
+  text-align: center;
+  transform: rotate(-1deg);
+}
+.page-note { margin-top: 34px; font-size: 14px; }
 .tagline { margin: 7px 0 0; color: #66ff8a; font-size: 15px; letter-spacing: 2px; }
 
 .eyebrow, .clock span { margin: 0 0 4px; font-size: 16px; letter-spacing: 2px; }
@@ -736,6 +809,26 @@ footer {
     footer {
       width: 61%;
       margin-top: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .site-nav, .content-page {
+        width: 70%;
+      }
+      .site-nav {
+        margin-top: 14px;
+        font-size: 12px;
+      }
+      .content-page {
+        min-height: 390px;
+        padding: 35px 10px 20px;
+      }
+      .content-page h2 {
+        font-size: clamp(42px, 13vw, 60px);
+      }
+      .link-grid {
+        grid-template-columns: 1fr;
+      }
     }
   }
 }
