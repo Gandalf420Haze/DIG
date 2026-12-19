@@ -137,66 +137,10 @@ button, label { -webkit-tap-highlight-color: transparent; }
   width: 100%;
   height: 470px;
   object-position: 50% 43%;
-}
-.skeleton-smoke .skeleton { transform: rotate(7deg) scaleX(.96); }
-.skeleton-smoke::after {
-  content: "";
-  position: absolute;
-  top: 116px;
-  right: 5px;
-  width: 55px;
-  height: 8px;
-  border: 2px solid #000;
-  background: #fff;
-  transform: rotate(-8deg);
-}
-.smoke-ring {
-  position: absolute;
-  right: -3px;
-  top: 94px;
-  width: 25px;
-  height: 15px;
-  border: 3px solid var(--acid);
-  border-bottom-color: transparent;
-  border-radius: 50%;
-  opacity: .6;
-  animation: smoke-drift 4s ease-in-out infinite;
-}
-.smoke-two { top: 74px; right: -23px; width: 38px; animation-delay: -2s; }
-
-.skeleton-trip .skeleton {
-  transform: rotate(-9deg) scaleX(-.92);
-  filter: grayscale(1) invert(1) contrast(3) brightness(1.12) drop-shadow(7px 0 #f0f) drop-shadow(-7px 0 var(--acid));
-  animation: trip-sway 4.5s ease-in-out infinite;
-}
-.trip-ring {
-  position: absolute;
-  inset: 48px 4% 18px;
-  border: 4px solid var(--acid);
-  border-radius: 48% 52% 57% 43%;
-  opacity: .22;
-  animation: trip-ring 6s linear infinite;
-}
-.trip-two {
-  border-color: #ff00d4;
-  transform: rotate(28deg) scale(.8);
-  animation-direction: reverse;
-}
-.skeleton-chill .skeleton {
-  transform: rotate(-14deg) translateX(-8px) scaleX(1.02);
-  filter: grayscale(1) invert(1) contrast(3) brightness(1.12) drop-shadow(5px 4px 0 rgba(11,61,255,.9));
-}
-
-@keyframes smoke-drift {
-  0% { opacity: 0; transform: translate(0, 8px) scale(.7); }
-  35% { opacity: .65; }
-  100% { opacity: 0; transform: translate(35px, -34px) scale(1.5); }
-}
-@keyframes trip-sway {
-  50% { transform: rotate(8deg) scaleX(-.92) translateY(7px); }
-}
-@keyframes trip-ring {
-  to { transform: rotate(360deg) scale(1.08); }
+  object-fit: cover;
+  transform: none;
+  mix-blend-mode: multiply;
+  filter: none;
 }
 .content-page .page-kicker {
   margin: 0;
@@ -830,8 +774,6 @@ footer .connection i { background: var(--acid); box-shadow: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .banner h1, .skeleton { transform: none; }
-  .page-skeleton *,
-  .page-skeleton::after { animation: none !important; }
 }
 
 /* Split-screen dead web */
