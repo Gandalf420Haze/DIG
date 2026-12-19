@@ -5,7 +5,6 @@ const nextButton = document.querySelector("#nextButton");
 const prevButton = document.querySelector("#prevButton");
 const shuffleButton = document.querySelector("#shuffleButton");
 const volume = document.querySelector("#volume");
-const playlist = document.querySelector("#playlist");
 const player = document.querySelector(".player-window");
 
 let tracks = [];
@@ -38,35 +37,8 @@ function getFileType(track) {
 }
 
 function renderPlaylist() {
-  playlist.replaceChildren();
   document.querySelector("#fileCount").textContent =
     `${String(tracks.length).padStart(2, "0")} FILES LOADED`;
-
-  if (!tracks.length) {
-    const empty = document.createElement("div");
-    empty.className = "empty-state";
-    empty.innerHTML = '<span class="blink">■</span> NO AUDIO FOUND<br><small>DRAG MUSIC FILES HERE OR OPEN A FOLDER</small>';
-    playlist.appendChild(empty);
-    return;
-  }
-
-  tracks.forEach((file, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = `playlist-item${index === currentIndex ? " current" : ""}`;
-    const position = document.createElement("span");
-    position.className = "index";
-    position.textContent = String(index + 1).padStart(2, "0");
-    const filename = document.createElement("span");
-    filename.className = "filename";
-    filename.textContent = file.name.replace(/\.[^.]+$/, "");
-    const type = document.createElement("span");
-    type.className = "type";
-    type.textContent = getFileType(file);
-    button.append(position, filename, type);
-    button.addEventListener("click", () => playTrack(index));
-    playlist.appendChild(button);
-  });
 }
 
 function chooseNextIndex() {
@@ -117,7 +89,7 @@ function loadFiles(fileList) {
     (file) => file.type.startsWith("audio/") || /\.(mp3|wav|ogg|m4a|aac|flac|opus)$/i.test(file.name)
   );
   if (!audioFiles.length) {
-    document.querySelector("#dropHint").textContent = "NO SUPPORTED AUDIO FILES FOUND";
+    document.querySelector("#trackMeta").textContent = "NO SUPPORTED AUDIO FILES FOUND";
     return;
   }
   tracks = audioFiles
@@ -125,7 +97,6 @@ function loadFiles(fileList) {
     .map((file) => ({ name: file.name, file }));
   history = [];
   currentIndex = -1;
-  document.querySelector("#dropHint").textContent = `${tracks.length} AUDIO FILE(S) READY — SHUFFLE TRANSMISSION`;
   renderPlaylist();
   playTrack(shuffle ? Math.floor(Math.random() * tracks.length) : 0);
 }
@@ -149,14 +120,11 @@ async function loadPublishedPlaylist() {
     currentIndex = -1;
     renderPlaylist();
     if (tracks.length) {
-      document.querySelector("#dropHint").textContent =
-        `${tracks.length} TRACK(S) ONLINE — PRESS PLAY TO TUNE IN`;
       await selectTrack(shuffle ? Math.floor(Math.random() * tracks.length) : 0);
     }
   } catch (error) {
     console.error("Veröffentlichte Playlist konnte nicht geladen werden:", error);
-    document.querySelector("#dropHint").textContent =
-      "ONLINE PLAYLIST UNAVAILABLE — OPEN A LOCAL FOLDER";
+    document.querySelector("#trackMeta").textContent = "ONLINE PLAYLIST UNAVAILABLE";
   }
 }
 

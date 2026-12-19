@@ -568,8 +568,16 @@ body {
 .display p { color: var(--acid); font-size: 13px; }
 .display h2 {
   color: #000;
-  font-size: clamp(26px, 5vw, 40px);
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: clamp(20px, 2.5vw, 29px);
+  line-height: 1.08;
+  max-width: 100%;
+  min-height: 62px;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
   text-shadow: none;
+  white-space: normal;
 }
 .progress-track { border-color: #000; background: #fff; }
 .progress-fill { background: var(--acid); }
@@ -723,4 +731,11 @@ footer {
   .controls { grid-template-columns: 36px 1fr 36px; gap: 5px; }
   .control { padding: 4px; }
   .playlist-window, footer { width: 70%; }
+
+  @media (min-width: 761px) {
+    footer {
+      width: 61%;
+      margin-top: 18px;
+    }
+  }
 }
