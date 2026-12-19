@@ -3,23 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#c0c0c0" />
+    <meta name="theme-color" content="#ffffff" />
     <title>DEAD INTERNET RADIO</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="scanlines" aria-hidden="true"></div>
-    <div class="web-cemetery" aria-hidden="true">
-      <span>☠</span><span>☠</span><span>☠</span><span>☠</span>
-    </div>
-
     <main class="desktop">
       <header class="banner">
         <div class="status-light" aria-hidden="true"></div>
         <div>
-          <p class="eyebrow">+++ SIGNAL FOUND +++</p>
           <h1>DEAD INTERNET</h1>
-          <p class="tagline">ENTER AT YOUR OWN RISK :: 56K NEVER DIES</p>
         </div>
         <div class="clock" aria-label="Aktuelle Uhrzeit">
           <span>LOCAL TIME</span>
@@ -27,15 +20,31 @@
         </div>
       </header>
 
-      <nav class="ticker" aria-label="Status">
-        <marquee scrollamount="4">NO ALGORITHM&nbsp;&nbsp;///&nbsp;&nbsp;NO RECOMMENDATIONS&nbsp;&nbsp;///&nbsp;&nbsp;JUST HUMAN SELECTED NOISE&nbsp;&nbsp;///&nbsp;&nbsp;TRANSMITTING FROM AN UNDISCLOSED LOCATION&nbsp;&nbsp;///&nbsp;&nbsp;</marquee>
-      </nav>
-
-      <div class="warning-strip" aria-hidden="true">
-        <span>☠ FORBIDDEN BROADCAST</span>
-        <span>HTML 1.0</span>
-        <span>BEST EXPERIENCED AFTER MIDNIGHT ☠</span>
-      </div>
+      <section class="skeleton-hero" aria-label="Dead Internet Radio">
+        <svg class="skeleton" viewBox="0 0 360 430" role="img" aria-label="Blaues Skelett zeigt auf den Radio-Player">
+          <g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+            <path class="skull" d="M111 73C111 30 143 12 180 12s69 18 69 61c0 25-13 42-28 51l-4 43h-74l-4-43c-15-9-28-26-28-51Z"/>
+            <path d="M143 69c12-9 23-9 34 0M184 69c11-9 22-9 33 0M171 106l9-14 9 14M147 124h66M154 124v27m17-27v27m18-27v27m17-27v27"/>
+            <path d="M180 165v99M145 183h70M130 217h100M145 255h70"/>
+            <path d="M146 192c-25 9-39 30-31 55l65 20M214 192c25 9 39 30 31 55l-65 20"/>
+            <path d="m115 244-52 88M245 244l56 13 45 8M63 332l-14 4m17-1 2-15m15 9 8-12"/>
+            <path d="m301 257 45 8-43 13M302 257l8-17M302 278l13 14"/>
+            <path d="M145 265l-35 62 27 52M215 265l35 62-27 52"/>
+            <path d="m137 379-30 35m30-35 24 34M223 379l30 35m-30-35-24 34"/>
+            <path d="M121 313c20 8 34 8 49 0m20 0c15 8 29 8 49 0"/>
+          </g>
+          <g class="skull-eyes" fill="currentColor">
+            <ellipse cx="150" cy="88" rx="15" ry="12"/>
+            <ellipse cx="210" cy="88" rx="15" ry="12"/>
+          </g>
+        </svg>
+        <div class="hero-copy">
+          <span class="hand-note">turn it up</span>
+          <svg class="pointing-arrow" viewBox="0 0 230 100" aria-hidden="true">
+            <path d="M12 15c70-8 130 20 176 65M164 64l24 16-28 8"/>
+          </svg>
+        </div>
+      </section>
 
       <section class="layout">
         <aside class="window channels">
@@ -75,7 +84,7 @@
 
         <section class="window player-window">
           <div class="window-title">
-            <span>WW3.EXE — LOCAL BROADCAST</span>
+            <span>WW3 — LOCAL BROADCAST</span>
             <span class="window-buttons" aria-hidden="true">_ □ ×</span>
           </div>
           <div class="window-body player-body">
@@ -110,7 +119,7 @@
               <output id="volumeValue">70%</output>
             </div>
 
-            <div class="source-panel">
+            <div class="source-panel" hidden>
               <span class="folder-icon" aria-hidden="true">▰</span>
               <div>
                 <strong>MUSIK AUS DEINEM ARCHIV</strong>
@@ -125,7 +134,7 @@
 
       <section class="window playlist-window">
         <div class="window-title">
-          <span>TRANSMISSION LOG</span>
+          <span>WW3 ARCHIVE</span>
           <span class="window-buttons" aria-hidden="true">_ □ ×</span>
         </div>
         <div class="window-body">
