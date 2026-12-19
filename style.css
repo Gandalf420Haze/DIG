@@ -124,6 +124,19 @@ button, label { -webkit-tap-highlight-color: transparent; }
   padding: 55px 20px 30px;
   border-left: 2px solid var(--acid);
 }
+.content-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .06;
+  background-image:
+    radial-gradient(#000 .7px, transparent .9px),
+    repeating-linear-gradient(103deg, transparent 0 15px, #000 16px, transparent 17px);
+  background-size: 5px 5px, 41px 41px;
+}
+.content-page > * { position: relative; z-index: 1; }
 
 .page-skeleton {
   position: absolute;
@@ -194,10 +207,28 @@ button, label { -webkit-tap-highlight-color: transparent; }
   position: relative;
 }
 .case-stage {
+  isolation: isolate;
   justify-items: stretch;
-  border: 2px solid #000;
-  background: #fff;
-  box-shadow: 5px 5px 0 var(--acid);
+  border: 3px solid #000;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 4px, rgba(0,0,0,.025) 5px),
+    #f8f8f3;
+  box-shadow: 4px 4px 0 #000, 8px 8px 0 var(--acid);
+  transform: rotate(-.15deg);
+}
+.case-stage::before {
+  content: "DIG / NO. 001";
+  position: absolute;
+  z-index: 5;
+  top: -20px;
+  left: 8px;
+  padding: 4px 18px;
+  color: #000;
+  background: rgba(255,255,255,.78);
+  border: 1px solid #000;
+  box-shadow: 2px 2px 0 rgba(0,0,0,.1);
+  font-size: 10px;
+  transform: rotate(-2deg);
 }
 .case-label-row {
   display: flex;
@@ -207,6 +238,7 @@ button, label { -webkit-tap-highlight-color: transparent; }
   background: #000;
   font-size: 11px;
   letter-spacing: 1px;
+  text-shadow: 1px 0 #00f, -1px 0 #f0f;
 }
 .case-window {
   position: relative;
@@ -214,8 +246,10 @@ button, label { -webkit-tap-highlight-color: transparent; }
   height: 176px;
   border-bottom: 2px solid #000;
   background:
-    linear-gradient(90deg, #fff 0, transparent 10%, transparent 90%, #fff 100%),
-    repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,.025) 4px);
+    linear-gradient(90deg, #f8f8f3 0, transparent 10%, transparent 90%, #f8f8f3 100%),
+    radial-gradient(#000 .65px, transparent .8px),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,.035) 4px);
+  background-size: auto, 4px 4px, auto;
 }
 .case-window::before,
 .case-window::after {
@@ -237,7 +271,7 @@ button, label { -webkit-tap-highlight-color: transparent; }
   left: 50%;
   width: 3px;
   background: #000;
-  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--acid);
+  box-shadow: 0 0 0 2px #fff, -3px 0 0 #f0f, 3px 0 0 var(--acid);
   transform: translateX(-50%);
 }
 .case-selector::before,
@@ -273,11 +307,16 @@ button, label { -webkit-tap-highlight-color: transparent; }
   border: 2px solid #000;
   color: #fff;
   background:
-    repeating-linear-gradient(135deg, rgba(255,255,255,.08) 0 4px, transparent 4px 9px),
-    #111;
-  box-shadow: inset 0 -7px 0 var(--rarity);
+    radial-gradient(rgba(255,255,255,.22) .55px, transparent .7px),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.1) 0 3px, transparent 3px 8px),
+    #080808;
+  background-size: 4px 4px, auto, auto;
+  box-shadow: inset 0 -8px 0 var(--rarity), 3px 3px 0 rgba(0,0,0,.2);
   text-transform: none;
+  transform: rotate(calc((var(--tilt, 0)) * 1deg));
 }
+.case-card:nth-child(3n + 1) { --tilt: -.35; }
+.case-card:nth-child(3n + 2) { --tilt: .45; }
 .case-card.common { --rarity: #12b76a; }
 .case-card.rare { --rarity: #0b3dff; }
 .case-card.evil { --rarity: #d92d20; }
@@ -287,6 +326,8 @@ button, label { -webkit-tap-highlight-color: transparent; }
   background: var(--rarity);
   font-size: 10px;
   letter-spacing: 1px;
+  text-shadow: 1px 0 #000;
+  transform: rotate(-2deg);
 }
 .case-card span {
   font-family: "Special Elite", "Courier New", monospace;
@@ -294,7 +335,14 @@ button, label { -webkit-tap-highlight-color: transparent; }
   line-height: 1.05;
 }
 .case-stage .rarity-legend { justify-content: center; margin: 13px 0 0; }
-.case-stage .spin-button { justify-self: center; margin: 14px 0 8px; }
+.case-stage .spin-button {
+  justify-self: center;
+  margin: 14px 0 8px;
+  border-width: 3px;
+  box-shadow: 4px 4px 0 var(--acid), -2px 1px 0 #f0f;
+  letter-spacing: 1px;
+  transform: rotate(-.4deg);
+}
 .case-stage .spin-timer { margin: 0 0 13px; text-align: center; }
 .rarity-legend {
   display: flex;
@@ -336,7 +384,12 @@ button, label { -webkit-tap-highlight-color: transparent; }
   padding: 18px;
   border: 2px solid #000;
   background: #fff;
-  box-shadow: 6px 6px 0 var(--acid);
+  background:
+    radial-gradient(#000 .45px, transparent .65px),
+    #fff;
+  background-size: 5px 5px;
+  box-shadow: 5px 5px 0 #000, 9px 9px 0 var(--acid);
+  transform: rotate(.15deg);
 }
 .result-label { margin: 0 0 8px; font-size: 12px; }
 .rarity-badge {
@@ -345,6 +398,7 @@ button, label { -webkit-tap-highlight-color: transparent; }
   color: #fff;
   background: #087443;
   font-size: 12px;
+  clip-path: polygon(2% 0, 100% 3%, 97% 100%, 0 91%);
 }
 .rarity-badge.rare { background: #0b3dff; }
 .rarity-badge.evil { background: #b42318; }
@@ -352,6 +406,7 @@ button, label { -webkit-tap-highlight-color: transparent; }
   margin: 16px 0 2px;
   font: 28px "Special Elite", "Courier New", monospace;
   line-height: 1.08;
+  text-shadow: 1px 0 var(--acid), -1px 0 #f0f;
 }
 .beat-result > p + h3 + p { margin-top: 4px; font-size: 13px; }
 .license-card {
