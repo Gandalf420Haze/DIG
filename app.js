@@ -235,15 +235,8 @@ grimNoirProfileButton.addEventListener("click", () => {
   const expanded = grimNoirProfileButton.getAttribute("aria-expanded") === "true";
   grimNoirProfileButton.setAttribute("aria-expanded", String(!expanded));
   grimNoirProfileButton.querySelector(".artist-action").textContent =
-    expanded ? "VIEW TRACKS +" : "CLOSE TRACKS −";
+    expanded ? "open +" : "close −";
   grimNoirTracks.hidden = expanded;
-});
-
-grimNoirTracks.querySelectorAll("[data-track-index]").forEach((button) => {
-  button.addEventListener("click", () => {
-    showPage("hub");
-    playTrack(Number(button.dataset.trackIndex));
-  });
 });
 
 window.addEventListener("hashchange", () => showPage(window.location.hash.slice(1), false));
