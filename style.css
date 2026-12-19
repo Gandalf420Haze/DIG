@@ -140,7 +140,7 @@ button, label { -webkit-tap-highlight-color: transparent; }
   object-fit: cover;
   transform: none;
   mix-blend-mode: multiply;
-  filter: grayscale(1) invert(1) contrast(3) brightness(1.12) drop-shadow(-5px 3px 0 rgba(11,61,255,.9));
+  filter: grayscale(1) invert(1) contrast(3) brightness(1.12);
 }
 .content-page .page-kicker {
   margin: 0;
@@ -819,7 +819,7 @@ footer .connection i { background: var(--acid); box-shadow: none; }
   object-position: 50% 43%;
   transform: rotate(-3deg) scaleX(.96);
   mix-blend-mode: multiply;
-  filter: grayscale(1) invert(1) contrast(3) brightness(1.12) drop-shadow(-5px 3px 0 rgba(11,61,255,.9));
+  filter: grayscale(1) invert(1) contrast(3) brightness(1.12);
 }
 .hero-copy {
   right: -70px;
