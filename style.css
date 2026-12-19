@@ -415,6 +415,36 @@ button, label { -webkit-tap-highlight-color: transparent; }
   box-shadow: 5px 5px 0 #000, 9px 9px 0 var(--acid);
   transform: rotate(.15deg);
 }
+.beat-result.revealed {
+  animation: case-reveal .72s cubic-bezier(.14,.82,.2,1);
+}
+.beat-result.revealed::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  z-index: -1;
+  border: 5px solid var(--result-rarity, var(--acid));
+  opacity: 0;
+  animation: case-flash .85s ease-out;
+}
+.case-card.landed {
+  animation: landed-card .65s steps(3, end);
+}
+@keyframes case-reveal {
+  0% { opacity: 0; transform: translateY(24px) rotate(-2deg) scale(.94); }
+  45% { opacity: 1; transform: translateY(-3px) rotate(1deg) scale(1.015); }
+  100% { transform: translateY(0) rotate(.15deg) scale(1); }
+}
+@keyframes case-flash {
+  0% { opacity: 1; transform: scale(.96); }
+  100% { opacity: 0; transform: scale(1.04); }
+}
+@keyframes landed-card {
+  0%, 100% { filter: brightness(1); transform: translateX(0); }
+  25% { filter: brightness(2); transform: translateX(-3px); }
+  50% { filter: brightness(1.5); transform: translateX(3px); }
+  75% { filter: brightness(2.2); transform: translateX(-1px); }
+}
 .beat-result:not([hidden])::before {
   content: "DAILY DROP / LICENSE UNLOCKED";
   position: absolute;
@@ -467,7 +497,7 @@ button, label { -webkit-tap-highlight-color: transparent; }
 .discount { padding: 4px 6px; color: #fff; background: #000; font-size: 11px; }
 .result-actions {
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
+  grid-template-columns: 1fr;
   gap: 8px;
 }
 .result-actions .retro-button,
@@ -488,6 +518,82 @@ button, label { -webkit-tap-highlight-color: transparent; }
   cursor: not-allowed;
 }
 .checkout-note { margin: 10px 0 0; font-size: 11px; line-height: 1.35; }
+.result-player {
+  display: grid;
+  grid-template-columns: 32px 34px 1fr 34px 28px 72px;
+  gap: 7px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 8px;
+  border: 1px solid #000;
+  background: #111;
+  color: #fff;
+  font-size: 10px;
+}
+.result-player button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #fff;
+  color: #fff;
+  background: #000;
+  cursor: pointer;
+}
+.result-player input { min-width: 0; accent-color: var(--acid); }
+.result-player label { color: #fff; font-size: 9px; }
+
+.admin-shell {
+  width: min(720px, calc(100% - 24px));
+  margin: 7vh auto;
+}
+.admin-panel {
+  padding: 26px;
+  border: 3px solid #000;
+  background: #fff;
+  box-shadow: 7px 7px 0 var(--acid);
+}
+.admin-panel h1 {
+  margin: 8px 0 24px;
+  color: var(--acid);
+  font: 48px "Eater", "Special Elite", fantasy;
+  letter-spacing: -2px;
+}
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.admin-actions button,
+.admin-beat button {
+  padding: 8px 12px;
+  border: 2px solid #000;
+  color: #000;
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--acid);
+  cursor: pointer;
+}
+.admin-status {
+  margin: 20px 0;
+  padding: 9px;
+  border: 1px dashed #000;
+  font-size: 13px;
+}
+.admin-beat-list { display: grid; gap: 9px; }
+.admin-beat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px;
+  border: 2px solid #000;
+  border-left-width: 8px;
+}
+.admin-beat.common { border-left-color: #12b76a; }
+.admin-beat.rare { border-left-color: #0b3dff; }
+.admin-beat.evil { border-left-color: #d92d20; }
+.admin-beat div { display: grid; gap: 3px; }
+.admin-beat small { color: var(--rarity); text-transform: uppercase; }
+.admin-beat strong { font-size: 20px; }
+.admin-beat span { font-size: 12px; }
 
 .artist-profile-card {
   display: grid;
@@ -1231,6 +1337,11 @@ footer {
       .case-stage .beat-wheel { height: 134px; }
       .case-card { flex-basis: 108px; height: 128px; }
       .result-actions { grid-template-columns: 1fr; }
+      .result-player {
+        grid-template-columns: 32px 32px 1fr 32px;
+      }
+      .result-player label { display: none; }
+      .result-player input:last-child { grid-column: 2 / -1; }
     }
   }
 }

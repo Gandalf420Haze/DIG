@@ -16,6 +16,14 @@ The static site limit is convenience-only: a visitor can clear browser storage.
 For tamper-proof one-spin enforcement, issue verified discount codes from a
 serverless function backed by a customer/session database before production.
 
+## Local admin testing
+
+Run a local HTTP server from this folder and open `/admin.html`. The controls
+only activate on `localhost`, `127.0.0.1`, or `::1`; they allow previewing every
+beat and clearing the browser's 24-hour test lock. The deployed page exposes an
+offline screen because authentication cannot be secured with GitHub Pages
+alone. A production admin area requires server-side identity and authorization.
+
 ## Musik veröffentlichen
 
 1. Kopiere deine eigenen oder lizenzierten Audiodateien in `music/`.

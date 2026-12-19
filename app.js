@@ -16,6 +16,9 @@ const spinTimer = document.querySelector("#spinTimer");
 const beatResult = document.querySelector("#beatResult");
 const buyBeatButton = document.querySelector("#buyBeatButton");
 const previewResultButton = document.querySelector("#previewResultButton");
+const resultPlayButton = document.querySelector("#resultPlayButton");
+const resultSeek = document.querySelector("#resultSeek");
+const resultVolume = document.querySelector("#resultVolume");
 
 let tracks = [];
 let history = [];
@@ -61,6 +64,13 @@ function formatTime(seconds) {
   const minutes = Math.floor(seconds / 60);
   const remaining = Math.floor(seconds % 60);
   return `${String(minutes).padStart(2, "0")}:${String(remaining).padStart(2, "0")}`;
+}
+
+function formatCompactTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+  const minutes = Math.floor(seconds / 60);
+  const remaining = Math.floor(seconds % 60);
+  return `${minutes}:${String(remaining).padStart(2, "0")}`;
 }
 
 function weightedRandom(items, randomValue, weightFor) {
@@ -272,10 +282,25 @@ async function loadPublishedPlaylist() {
       beatWheel.style.transition = "";
       beatWheel.style.transform = `translateX(-${caseTargetOffset(beat.rarity)}px)`;
       await new Promise((resolve) => window.setTimeout(resolve, 4200));
+      revealLandedCard(beat.rarity);
       spinResult = result;
       localStorage.setItem(DAILY_SPIN_STORAGE_KEY, JSON.stringify(result));
       renderSpinResult();
+      await previewWonBeat(beat);
       lockDailySpin();
+    }
+
+    function revealLandedCard(rarity) {
+      const selector = document.querySelector(".case-selector").getBoundingClientRect();
+      const cards = Array.from(beatWheel.querySelectorAll(".case-card"));
+      const landed = cards
+        .filter((card) => card.classList.contains(rarity))
+        .map((card) => ({ card, center: card.getBoundingClientRect().left + card.getBoundingClientRect().width / 2 }))
+        .sort((a, b) => Math.abs(a.center - selector.left) - Math.abs(b.center - selector.left))[0];
+      if (!landed) return;
+      landed.card.classList.remove("landed");
+      landed.card.offsetWidth;
+      landed.card.classList.add("landed");
     }
 
     function getCheckoutUrl(beat) {
@@ -307,6 +332,13 @@ async function loadPublishedPlaylist() {
       document.querySelector("#resultDiscount").textContent =
         spinResult.discount ? `${spinResult.discount}% off` : "No discount";
       beatResult.hidden = false;
+      beatResult.classList.remove("revealed");
+      beatResult.style.setProperty(
+        "--result-rarity",
+        beat.rarity === "evil" ? "#d92d20" : beat.rarity === "rare" ? "#0b3dff" : "#12b76a"
+      );
+      beatResult.offsetWidth;
+      beatResult.classList.add("revealed");
 
       const checkoutUrl = getCheckoutUrl(beat);
       if (checkoutUrl) {
@@ -321,6 +353,29 @@ async function loadPublishedPlaylist() {
         buyBeatButton.textContent = "Checkout setup pending";
         document.querySelector("#checkoutNote").textContent =
           "The displayed beat and discount are saved. Stripe checkout is not connected yet.";
+      }
+    }
+
+    async function previewWonBeat(beat) {
+      if (!beat?.preview) return;
+      const playlistIndex = tracks.findIndex(
+        (track) => track.name === beat.preview.split("/").pop()
+      );
+      if (playlistIndex >= 0) {
+        audio.volume = Number(resultVolume.value);
+        await playTrack(playlistIndex);
+        return;
+      }
+
+      audio.src = encodeURI(beat.preview);
+      audio.volume = Number(resultVolume.value);
+      document.querySelector("#trackTitle").textContent = beat.title;
+      document.querySelector("#trackMeta").textContent = `WW3 / ${beat.rarity.toUpperCase()} DAILY DROP`;
+      try {
+        await audio.play();
+      } catch (error) {
+        console.warn("Beat preview needs a click in this browser:", error);
+        setPlaying(false);
       }
     }
 
@@ -357,20 +412,17 @@ async function loadPublishedPlaylist() {
     }
 
     spinButton.addEventListener("click", spinDailyBeat);
-    previewResultButton.addEventListener("click", () => {
+    resultPlayButton.addEventListener("click", async () => {
       if (!spinResult || !shopData) return;
-      const beat = shopData.beats.find((item) => item.id === spinResult.beatId);
-      if (!beat) return;
-      const playlistIndex = tracks.findIndex(
-        (track) => track.name === beat.preview.split("/").pop()
-      );
-      showPage("hub");
-      if (playlistIndex >= 0) playTrack(playlistIndex);
-      else {
-        audio.src = encodeURI(beat.preview);
-        document.querySelector("#trackTitle").textContent = beat.title;
-        document.querySelector("#trackMeta").textContent = "WW3 / DAILY DROP PREVIEW";
-        audio.play().catch(() => setPlaying(false));
+      if (audio.paused) await audio.play();
+      else audio.pause();
+    });
+    resultVolume.addEventListener("input", () => {
+      audio.volume = Number(resultVolume.value);
+    });
+    resultSeek.addEventListener("input", () => {
+      if (Number.isFinite(audio.duration)) {
+        audio.currentTime = Number(resultSeek.value) / 100 * audio.duration;
       }
     });
     buyBeatButton.addEventListener("click", (event) => {
@@ -414,13 +466,22 @@ volume.addEventListener("input", () => {
 });
 
 audio.addEventListener("play", () => setPlaying(true));
-audio.addEventListener("pause", () => setPlaying(false));
+audio.addEventListener("play", () => {
+  resultPlayButton.textContent = "Ⅱ";
+});
+audio.addEventListener("pause", () => {
+  setPlaying(false);
+  resultPlayButton.textContent = "▶";
+});
 audio.addEventListener("ended", () => playTrack(chooseNextIndex()));
 audio.addEventListener("timeupdate", () => {
   document.querySelector("#currentTime").textContent = formatTime(audio.currentTime);
   document.querySelector("#duration").textContent = formatTime(audio.duration);
   const percentage = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
   document.querySelector("#progress").style.width = `${percentage}%`;
+  document.querySelector("#resultCurrentTime").textContent = formatCompactTime(audio.currentTime);
+  document.querySelector("#resultDuration").textContent = formatCompactTime(audio.duration);
+  resultSeek.value = String(percentage);
 });
 audio.addEventListener("error", () => {
   document.querySelector("#trackMeta").textContent = "TRANSMISSION ERROR / SKIPPING...";
@@ -489,6 +550,7 @@ createWaveform();
 updateClock();
 window.setInterval(updateClock, 1000);
 audio.volume = Number(volume.value);
+resultVolume.value = "0.25";
 loadPublishedPlaylist();
 loadShop();
 showPage(window.location.hash.slice(1) || "hub", false);

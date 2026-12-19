@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Local DIG Admin</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="admin-shell">
+      <section id="adminDenied" class="admin-panel">
+        <p class="page-kicker">DIG / LOCAL TEST CONSOLE</p>
+        <h1>Admin offline</h1>
+        <p>This testing console only runs on localhost. Production controls require server-side authentication.</p>
+      </section>
+
+      <section id="adminConsole" class="admin-panel" hidden>
+        <p class="page-kicker">DIG / LOCAL TEST CONSOLE</p>
+        <h1>Beat case admin</h1>
+
+        <div class="admin-actions">
+          <button id="clearSpin" type="button">Clear 24h lock</button>
+          <button id="openMainSite" type="button">Open Beats page</button>
+          <button id="stopPreview" type="button">Stop preview</button>
+        </div>
+
+        <div class="admin-status" id="adminStatus">Loading shop...</div>
+        <div class="admin-beat-list" id="adminBeatList"></div>
+      </section>
+    </main>
+    <audio id="adminAudio"></audio>
+    <script src="admin.js"></script>
+  </body>
+</html>
