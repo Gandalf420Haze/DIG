@@ -338,7 +338,7 @@ button, label { -webkit-tap-highlight-color: transparent; }
   margin: 3px -3px 0;
   object-fit: cover;
   filter: grayscale(.15) contrast(1.18);
-  mix-blend-mode: screen;
+  mix-blend-mode: normal;
 }
 .case-card.rare {
   background:
